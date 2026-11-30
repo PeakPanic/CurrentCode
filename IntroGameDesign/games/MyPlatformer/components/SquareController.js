@@ -8,6 +8,7 @@ class SquareController extends Component {
     this.isGrounded = false
     this.timesSinceLastJump = 0
     this.ridgidBody = this.gameObject.getComponent(RigidBody)
+    Camera.main.transform.position.x = 451
   }
 
   fixed_update(){
@@ -41,7 +42,12 @@ class SquareController extends Component {
       this.ridgidBody.velocity.x += 10
 
     //Camera code
-    Camera.main.transform.position.x = Camera.main.transform.position.x + (this.gameObject.transform.position.clone().x - Camera.main.transform.position.x) * 0.025
+    if(this.gameObject.transform.position.x > 450){
+      Camera.main.transform.position.x = Camera.main.transform.position.x + (this.gameObject.transform.position.clone().x - Camera.main.transform.position.x) * 0.025
+    }
+    else{
+      Camera.main.transform.position.x = Camera.main.transform.position.x + (451 - Camera.main.transform.position.x) * 0.025
+    }
   }
   
   onCollisionStay(other, minimumTransformVector){
