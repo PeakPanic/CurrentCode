@@ -4,6 +4,8 @@ class HealthBarController extends Component{
     heartOne;
     heartTwo;
     heartThree;
+    flip = true
+    heartFlashSize = 20
     
     start(){
         this.heartOne = instantiate(new HealthHeartGameObject())
@@ -47,6 +49,27 @@ class HealthBarController extends Component{
                 SceneManager.nextScene = ClosingScene
             }
         }
+        if(currentHealth == 1){
+            if(this.flip){
+                if(this.heartFlashSize < 26){
+                    this.heartOne.transform.scale = new Vector2(this.heartFlashSize, this.heartFlashSize)
+                    this.heartFlashSize = this.heartFlashSize + 1
+                }
+                else{
+                    this.flip = false
+                }
+            }
+            else{
+                if(this.heartFlashSize > 14){
+                    this.heartOne.transform.scale = new Vector2(this.heartFlashSize, this.heartFlashSize)
+                    this.heartFlashSize = this.heartFlashSize - 1
+                }
+                else{
+                    this.flip = true
+                }
+            }
+        }
+
         this.lastHealth = currentHealth
     }
 }
