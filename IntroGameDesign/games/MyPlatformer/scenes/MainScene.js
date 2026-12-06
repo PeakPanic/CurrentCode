@@ -15,7 +15,7 @@ class MainScene extends Scene{
     this.instantiate(new TreeBricks(), new Vector2(1524, -248), Math.PI/2)
     this.instantiate(new TreeBricks(), new Vector2(1524, -447), Math.PI/2)
     this.instantiate(new TreeBricks(), new Vector2(1524, -646), Math.PI/2)
-  //  this.instantiate(new TreeBricks(), new Vector2(1524, -845), Math.PI/2)
+   // this.instantiate(new TreeBricks(), new Vector2(1524, -845), Math.PI/2)
     this.instantiate(new TreeBricks(), new Vector2(2125, 150), Math.PI/2)
     this.instantiate(new TreeBricks(), new Vector2(2125, -49), Math.PI/2)
     this.instantiate(new TreeBricks(), new Vector2(2125, -248), Math.PI/2)
@@ -25,6 +25,7 @@ class MainScene extends Scene{
     this.instantiate(new TreeBricks(), new Vector2(1600, 0), 0)
     this.instantiate(new TreeBricks(), new Vector2(2050, -200), 0)
     this.instantiate(new TreeBricks(), new Vector2(1600, -350), 0)
+    this.instantiate(new TreeBricks(), new Vector2(2050, -550), 0)
 
     this.instantiate(new TreeGameObject(), new Vector2(0, 40))
     this.instantiate(new CliffGameObject(), new Vector2(-700, -180))
@@ -32,6 +33,7 @@ class MainScene extends Scene{
     this.instantiate(new HealthBarGameObject())
     this.instantiate(new UIButton())
     this.instantiate(new GlassesTintGameObject())
+    this.instantiate(new SingleControllerObject())
 
     this.instantiate(new HealthHeartGameObject(), new Vector2(0,0))
 
