@@ -57,6 +57,9 @@ class SquareController extends Component {
       Camera.main.transform.position.x = Camera.main.transform.position.x + (1500 - Camera.main.transform.position.x) * 0.025
     }
     else{
+      if(this.gameObject.transform.position.y < -700)
+        Camera.main.transform.position.y = Camera.main.transform.position.y + (-700 - Camera.main.transform.position.y) * 0.025
+
       Camera.main.transform.position.x = Camera.main.transform.position.x + (this.gameObject.transform.position.clone().x - Camera.main.transform.position.x) * 0.025
     }
   }
