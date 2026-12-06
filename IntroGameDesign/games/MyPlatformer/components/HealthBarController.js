@@ -4,10 +4,11 @@ class HealthBarController extends Component{
     heartOne;
     heartTwo;
     heartThree;
-    flip = true
-    heartFlashSize = 20
+    
     
     start(){
+        this.flip = true
+        this.heartFlashSize = 20
         this.heartOne = instantiate(new HealthHeartGameObject())
         this.heartOne.transform.offsetUpperLeft = new Vector2(-70, 20)
         this.heartOne.transform.offsetLowerRight = new Vector2(-20, 70)

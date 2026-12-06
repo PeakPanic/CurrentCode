@@ -17,6 +17,7 @@ class SquareController extends Component {
 
   update() {
     this.timesSinceLastJump += 1
+  
 
     //Check to see if the right arrow key is down.
     //If it is, move our character right
@@ -33,6 +34,9 @@ class SquareController extends Component {
       this.ridgidBody.velocity.y -= this.jump
       this.secondJump = false
       this.timesSinceLastJump = 0
+      console.log(this.transform.position.x)
+      console.log(this.transform.position.y)
+
     }
 
     //Acceleration
@@ -42,11 +46,18 @@ class SquareController extends Component {
       this.ridgidBody.velocity.x += 10
 
     //Camera code
-    if(this.gameObject.transform.position.x > 450){
-      Camera.main.transform.position.x = Camera.main.transform.position.x + (this.gameObject.transform.position.clone().x - Camera.main.transform.position.x) * 0.025
+    if(this.gameObject.transform.position.x < 450){
+      Camera.main.transform.position.x = Camera.main.transform.position.x + (451 - Camera.main.transform.position.x) * 0.025
+    }
+    else if(1500 < this.gameObject.transform.position.x && this.gameObject.transform.position.x < 2080){
+      if(this.gameObject.transform.position.y <= 0)
+        Camera.main.transform.position.y = Camera.main.transform.position.y + (this.gameObject.transform.position.clone().y - Camera.main.transform.position.y) * 0.025
+      else
+        Camera.main.transform.position.y = Camera.main.transform.position.y + (0 - Camera.main.transform.position.y) * 0.025
+      Camera.main.transform.position.x = Camera.main.transform.position.x + (1500 - Camera.main.transform.position.x) * 0.025
     }
     else{
-      Camera.main.transform.position.x = Camera.main.transform.position.x + (451 - Camera.main.transform.position.x) * 0.025
+      Camera.main.transform.position.x = Camera.main.transform.position.x + (this.gameObject.transform.position.clone().x - Camera.main.transform.position.x) * 0.025
     }
   }
   
