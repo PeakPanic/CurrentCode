@@ -56,6 +56,9 @@ class SquareController extends Component {
         Camera.main.transform.position.y = Camera.main.transform.position.y + (0 - Camera.main.transform.position.y) * 0.025
       Camera.main.transform.position.x = Camera.main.transform.position.x + (1500 - Camera.main.transform.position.x) * 0.025
     }
+    else if(this.gameObject.transform.position.x > 2081 && this.gameObject.transform.position.y > 0){
+      this.gameObject.getComponent(Health).health -= 1
+    }
     else{
       if(this.gameObject.transform.position.y < -700)
         Camera.main.transform.position.y = Camera.main.transform.position.y + (-700 - Camera.main.transform.position.y) * 0.025
