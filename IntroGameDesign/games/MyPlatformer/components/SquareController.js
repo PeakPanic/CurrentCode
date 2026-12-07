@@ -8,7 +8,12 @@ class SquareController extends Component {
     this.isGrounded = false
     this.timesSinceLastJump = 0
     this.ridgidBody = this.gameObject.getComponent(RigidBody)
-    Camera.main.transform.position.x = 451
+    if(Globals.LastPosition == 0){
+      Camera.main.transform.position.x = 451
+    }
+    else{
+      Camera.main.transform.position = this.gameObject.transform.position.clone()
+    }
   }
 
   fixed_update(){

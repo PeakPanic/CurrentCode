@@ -1,8 +1,14 @@
 class ClosingScene extends Scene{
     constructor(){
-        super("rgb(66, 14, 14)")
+        super("rgb(190, 190, 190)")
+        Globals.Deaths += 1
         const closingText = new RectGameObject("Closing", [], "UI")
-        closingText.addComponent(new TextLabel(), {text: "You Died", textAlign: "center", textBaseLine: "middle", font:"50px sans"})
+        if(Globals.Deaths == 1){
+            closingText.addComponent(new TextLabel(), {text: "You Died", textAlign: "center", textBaseLine: "middle", font:"50px sans"})
+        }
+        else{
+            closingText.addComponent(new TextLabel(), {text: "You Have Died " + Globals.Deaths + " Times", textAlign: "center", textBaseLine: "middle", font:"50px sans"})
+        }
         closingText.transform.anchorMax = new Vector2(0.5, 0.25)
         closingText.transform.anchorMin = new Vector2(0.5, 0.25)
         closingText.transform.offsetLowerRight = new Vector2(1,1)
